@@ -34,7 +34,6 @@
     moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     menu: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-    'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
@@ -368,17 +367,6 @@
     $$('[data-kbd-mod]').forEach((el) => (el.textContent = isMac ? '⌘K' : 'Ctrl K'));
   }
 
-  function renderStats() {
-    $('#stats').innerHTML = S.stats
-      .map(
-        (s, i) => `<div class="stat reveal" style="--rd:${i * 90}ms">
-          <p class="stat__value">${s.prefix ? `<span class="stat__affix stat__affix--pre">${esc(s.prefix)}</span>` : ''}<span data-count data-to="${s.value}">${s.value.toLocaleString('en-GB')}</span>${s.suffix ? `<span class="stat__affix">${esc(s.suffix)}</span>` : ''}</p>
-          <p class="stat__label">${esc(s.label)}</p>
-        </div>`
-      )
-      .join('');
-  }
-
   function renderFocus() {
     $('#focus').innerHTML = S.focus
       .map(
@@ -448,9 +436,9 @@
     $('#projectGrid').insertAdjacentHTML(
       'beforeend',
       `<article class="project project--cta reveal" data-cats="__all" style="--rd:${(S.projects.length % 3) * 90}ms">
-        <p class="kicker">${icon('code')}Behind the build</p>
-        <h3 class="project-cta__title">Want a <em>deeper look?</em></h3>
-        <p class="project-cta__text">I’m happy to walk through the code, architecture and trade-offs behind any of these projects.</p>
+        <p class="kicker">${icon('code')}Questions</p>
+        <h3 class="project-cta__title">Ask me about <em>any of these</em></h3>
+        <p class="project-cta__text">I can go through the code or how a project works in more detail.</p>
         <div class="project-cta__actions">
           <a class="btn btn--primary" href="#contact">Get in touch ${icon('arrow-right')}</a>
           ${S.links.github ? `<a class="btn btn--ghost" href="${esc(S.links.github)}" target="_blank" rel="noopener">${icon('github')}GitHub</a>` : ''}
@@ -948,23 +936,6 @@
       running = false;
     };
     runBtn.addEventListener('click', runCode);
-  }
-
-  function initClock() {
-    const els = $$('[data-clock]');
-    if (!els.length) return;
-    let fmt;
-    try {
-      fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: S.timezone, timeZoneName: 'short' });
-    } catch (e) {
-      fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
-    }
-    const tick = () => {
-      const s = `${fmt.format(new Date())} local`;
-      els.forEach((el) => (el.textContent = s));
-    };
-    tick();
-    setInterval(tick, 15000);
   }
 
   /* ------------------------------------------------------------------ */
@@ -1494,7 +1465,6 @@
   /* ------------------------------------------------------------------ */
   hydrateIcons();
   renderStatic();
-  renderStats();
   renderFocus();
   renderExperience();
   renderProjects();
@@ -1508,7 +1478,6 @@
   initScrollProgress();
   initHeroCanvas();
   initCodeCard();
-  initClock();
   initFilters();
   initSkills();
   initTimeline();

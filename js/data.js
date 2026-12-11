@@ -2,7 +2,7 @@
  * ─────────────────────────────────────────────────────────────────────
  *  SITE CONTENT
  *  Edit this file to update the website. Everything below the hero
- *  (stats, experience, projects, skills, education, achievements,
+ *  (experience, projects, skills, education, achievements,
  *  contact links) is rendered from this object.
  *
  *  Empty links ('') are hidden automatically, so you can fill them in
@@ -13,7 +13,6 @@ window.SITE = {
   name: 'Hashim Mohamed Salim',
   email: 'hashimmohdsalim@gmail.com',
   location: 'Nottingham, UK',
-  timezone: 'Europe/London',
   cv: 'assets/Hashim_Mohamed_Salim_CV.pdf',
 
   // Pill at the top of the hero. Set to '' to hide it.
@@ -24,13 +23,6 @@ window.SITE = {
     linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
     github: '', // e.g. 'https://github.com/your-username'
   },
-
-  stats: [
-    { value: 50, suffix: 'K+', label: 'users on the platforms I build and maintain' },
-    { value: 20, prefix: 'Top', label: 'out of 800,000 in an all-India hackathon' },
-    { value: 92, suffix: '%', label: 'match accuracy from my audio-fingerprinting engine' },
-    { value: 3, label: 'countries I’ve studied and worked in' },
-  ],
 
   focus: [
     {
